@@ -277,6 +277,31 @@
     padding: 0 8px;
   }
 
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .choice-btn {
+    padding: 16px 20px;
+    background: var(--white);
+    border: 2px solid var(--cream-dark);
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+  }
+  .choice-btn:hover { border-color: var(--navy); }
+  .choice-btn.selected {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: var(--white);
+  }
+
   .open-textarea {
     width: 100%;
     min-height: 120px;
@@ -676,10 +701,16 @@
   const R = ["Pas du tout", "Tout à fait"];
   const questions = [
     { text: "Globalement, êtes-vous satisfait·e de la formation que vous avez suivie ?", type: "rating", labels: R },
-    { text: "Êtes-vous satisfait·e de la méthode d'apprentissage ?", type: "rating", labels: R },
-    { text: "Êtes-vous satisfait·e du formateur / de la formatrice ?", type: "rating", labels: R },
+    { text: "Êtes-vous satisfait·e des apprentissages délivrés ?", type: "rating", labels: R },
+    { text: "Êtes-vous satisfait·e de la méthode d'apprentissage expérientielle ?", type: "rating", labels: R },
+    { text: "Êtes-vous satisfait·e du formateur ?", type: "rating", labels: R },
+    { text: "Recommanderiez-vous cette formation ?", type: "choice", options: ["Oui", "Non"] },
+    { text: "Souhaiteriez-vous vous former à d'autres thématiques par l'impro ?", type: "choice", options: ["Oui", "Non"] },
+    { text: "Quelle(s) thématique(s) vous intéresserait(ent) ?", type: "text", placeholder: "Votre réponse…" },
+    { text: "Points à améliorer ?", type: "text", placeholder: "Votre réponse…" },
     { text: "Vous sentez-vous mieux outillé(e) pour formuler des questions d'entretien centrées sur les compétences et le poste ?", type: "rating", labels: R },
     { text: "Vous sentez-vous plus à l'aise pour repérer une question qui s'approche de la sphère personnelle ou d'un critère de discrimination ?", type: "rating", labels: R },
+    { text: "Vous sentez-vous plus en confiance pour improviser une relance pertinente pendant un entretien, sans dévier vers le hors-sujet ?", type: "rating", labels: R },
     { text: "Pensez-vous pouvoir mettre en pratique ce que vous avez appris dès vos prochains entretiens de recrutement ?", type: "rating", labels: R },
     { text: "Quel est l'apport principal que vous retenez de cette formation ?", type: "text", placeholder: "Votre réponse…" },
     { text: "Quelle question, méthode ou réflexe allez-vous tester lors de votre prochain entretien de recrutement ?", type: "text", placeholder: "Votre réponse…" }
@@ -856,6 +887,17 @@
         labels.innerHTML = '<span>' + q.labels[0] + '</span><span>' + q.labels[1] + '</span>';
         body.appendChild(labels);
       }
+    } else if (q.type === 'choice') {
+      const wrap = document.createElement('div');
+      wrap.className = 'choices';
+      q.options.forEach(function(opt, i) {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn' + (answers[currentQ] === i ? ' selected' : '');
+        btn.textContent = opt;
+        btn.onclick = function() { selectChoice(i); };
+        wrap.appendChild(btn);
+      });
+      body.appendChild(wrap);
     } else {
       const ta = document.createElement('textarea');
       ta.className = 'open-textarea';
@@ -871,6 +913,14 @@
     answers[currentQ] = val;
     document.querySelectorAll('.rating-btn').forEach(function(btn, i) {
       btn.classList.toggle('selected', i + 1 === val);
+    });
+    updateNextBtn();
+  }
+
+  function selectChoice(idx) {
+    answers[currentQ] = idx;
+    document.querySelectorAll('.choice-btn').forEach(function(btn, i) {
+      btn.classList.toggle('selected', i === idx);
     });
     updateNextBtn();
   }
@@ -912,7 +962,10 @@
         return q.text.substring(0, 60);
       }),
       answers: answers.map(function(a, i) {
-        return questions[i].type === 'text' ? (a || '') : a;
+        const q = questions[i];
+        if (q.type === 'choice') return q.options[a] || '';
+        if (q.type === 'text') return a || '';
+        return a;
       })
     };
 
