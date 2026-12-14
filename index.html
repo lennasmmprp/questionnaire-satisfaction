@@ -277,31 +277,6 @@
     padding: 0 8px;
   }
 
-  .choices {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 32px;
-  }
-  .choice-btn {
-    padding: 16px 20px;
-    background: var(--white);
-    border: 2px solid var(--cream-dark);
-    border-radius: var(--radius-sm);
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--text-dark);
-    cursor: pointer;
-    transition: all 0.2s;
-    text-align: left;
-  }
-  .choice-btn:hover { border-color: var(--navy); }
-  .choice-btn.selected {
-    border-color: var(--navy);
-    background: var(--navy);
-    color: var(--white);
-  }
-
   .open-textarea {
     width: 100%;
     min-height: 120px;
@@ -546,113 +521,6 @@
     50% { opacity: 0.4; }
   }
 
-  /* Template manager */
-  .tpl-row-wrap { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-  .tpl-row-wrap select { flex: 1; }
-  .tpl-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 16px;
-    background: var(--cream);
-    border-radius: var(--radius-sm);
-    margin-bottom: 10px;
-  }
-  .tpl-item-info { flex: 1; }
-  .tpl-item-name {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text-dark);
-  }
-  .tpl-item-meta {
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-  .tpl-item-actions { display: flex; gap: 6px; }
-  .tpl-icon-btn {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-  }
-  .tpl-icon-btn.edit { background: var(--cream-dark); color: var(--text-dark); }
-  .tpl-icon-btn.edit:hover { background: var(--navy); color: var(--white); }
-  .tpl-icon-btn.delete { background: #FEE2E2; color: var(--red); }
-  .tpl-icon-btn.delete:hover { background: var(--red); color: var(--white); }
-  .tpl-locked { font-size: 11px; color: var(--text-muted); font-weight: 600; }
-
-  /* Question editor card */
-  .eq-card {
-    background: var(--cream);
-    border-radius: var(--radius-sm);
-    padding: 16px;
-    margin-bottom: 12px;
-  }
-  .eq-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-  .eq-num {
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-  .eq-remove {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: none;
-    background: #FEE2E2;
-    color: var(--red);
-    font-size: 14px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .eq-remove:hover { background: var(--red); color: var(--white); }
-  .eq-card textarea {
-    width: 100%;
-    min-height: 60px;
-    padding: 10px 12px;
-    border: 2px solid var(--cream-dark);
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 13px;
-    resize: vertical;
-    outline: none;
-    margin-bottom: 8px;
-  }
-  .eq-card textarea:focus { border-color: var(--navy); }
-  .eq-card select, .eq-card input {
-    width: 100%;
-    padding: 8px 12px;
-    border: 2px solid var(--cream-dark);
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 13px;
-    outline: none;
-    margin-bottom: 6px;
-  }
-  .eq-card select:focus, .eq-card input:focus { border-color: var(--navy); }
-  .eq-sub-label {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--text-muted);
-    margin-bottom: 4px;
-    margin-top: 6px;
-  }
-  .eq-row { display: flex; gap: 8px; }
-  .eq-row input { flex: 1; }
 </style>
 </head>
 <body>
@@ -685,14 +553,6 @@
       <label>Nombre de participants</label>
       <input type="number" id="cfgParticipants" value="15" min="1" max="200" placeholder="15">
     </div>
-    <div class="config-field">
-      <label>Modèle de questionnaire</label>
-      <div class="tpl-row-wrap">
-        <select id="cfgTemplate"></select>
-        <button class="btn btn-sm btn-secondary" onclick="openTplManager()">Gérer</button>
-      </div>
-      <div class="config-hint" id="cfgTemplateHint"></div>
-    </div>
 
     <div class="config-section-title">Connexion Google Sheets</div>
     <div id="cfgConnectionStatus" class="config-status disconnected">✗ Non connecté</div>
@@ -704,36 +564,6 @@
     <div class="config-actions">
       <button class="btn btn-secondary" onclick="closeConfig()">Annuler</button>
       <button class="btn btn-primary" onclick="applyConfig()">Appliquer</button>
-    </div>
-  </div>
-</div>
-
-<!-- TEMPLATE MANAGER PANEL -->
-<div class="overlay" id="tplManagerOverlay" onclick="closeOverlayOutside(event,'tplManagerOverlay')">
-  <div class="panel">
-    <h3>Modèles de questionnaire</h3>
-    <div id="tplList"></div>
-    <div class="config-actions">
-      <button class="btn btn-secondary" onclick="closeTplManager()">Fermer</button>
-      <button class="btn btn-yellow" onclick="openTplEditor(null)">+ Nouveau modèle</button>
-    </div>
-  </div>
-</div>
-
-<!-- TEMPLATE EDITOR PANEL -->
-<div class="overlay" id="tplEditorOverlay" onclick="closeOverlayOutside(event,'tplEditorOverlay')">
-  <div class="panel">
-    <h3 id="tplEditorTitle">Nouveau modèle</h3>
-    <div class="config-field">
-      <label>Nom du modèle</label>
-      <input type="text" id="tplEditorName" placeholder="Ex : Cohésion d'équipe — 15/12">
-    </div>
-    <div class="config-section-title">Questions</div>
-    <div id="tplEditorQuestions"></div>
-    <button class="btn btn-sm btn-secondary" onclick="addEditorQuestion()" style="margin-bottom:16px; flex:1; width:100%;">+ Ajouter une question</button>
-    <div class="config-actions">
-      <button class="btn btn-secondary" onclick="closeTplEditor()">Annuler</button>
-      <button class="btn btn-primary" onclick="saveTplFromEditor()">Enregistrer</button>
     </div>
   </div>
 </div>
@@ -837,277 +667,25 @@
     participants: parseInt(urlParams.get('n')) || 15,
     scriptUrl: 'https://script.google.com/macros/s/AKfycbxR2CBwX5pMlMa8KC01mOK4Zon5Z8xbIWYDdpTHv4L2bioIyvK1cMiSvJAruetNIUseZg/exec',
     received: 0,
-    dateISO: '',
-    template: urlParams.get('tpl') || 'general'
+    dateISO: ''
   };
 
   let refreshInterval = null;
 
-  /* ======= TEMPLATE SYSTEM ======= */
-  const GENERAL_QUESTIONS = [
-    { text: "Globalement, êtes-vous satisfait·e de la formation que vous avez suivie ?", type: "rating", labels: ["Pas du tout", "Tout à fait"] },
-    { text: "Êtes-vous satisfait·e des apprentissages délivrés ?", type: "rating", labels: ["Pas du tout", "Tout à fait"] },
-    { text: "Êtes-vous satisfait·e de la méthode d'apprentissage expérientielle (très peu de théorie, beaucoup de pratique) ?", type: "rating", labels: ["Pas du tout", "Tout à fait"] },
-    { text: "Êtes-vous satisfait·e du formateur ?", type: "rating", labels: ["Pas du tout", "Tout à fait"] },
-    { text: "Recommanderiez-vous cette formation ?", type: "choice", options: ["Oui", "Non"] },
-    { text: "Souhaiteriez-vous vous former à d'autres thématiques (management, gestion des conflits…) par le biais de l'impro ?", type: "choice", options: ["Oui", "Non"] },
-    { text: "Si oui, quelle(s) thématique(s) vous intéresserait(ent) ?", type: "text", placeholder: "Management, gestion des conflits, cohésion d'équipe…" },
-    { text: "Selon vous, quels sont les points à améliorer dans cette formation ?", type: "text", placeholder: "Vos suggestions…" }
+  /* ======= QUESTIONS ======= */
+  const R = ["Pas du tout", "Tout à fait"];
+  const questions = [
+    { text: "Globalement, êtes-vous satisfait·e de la formation que vous avez suivie ?", type: "rating", labels: R },
+    { text: "Êtes-vous satisfait·e de la méthode d'apprentissage ?", type: "rating", labels: R },
+    { text: "Êtes-vous satisfait·e du formateur / de la formatrice ?", type: "rating", labels: R },
+    { text: "Vous sentez-vous mieux outillé(e) pour formuler des questions d'entretien centrées sur les compétences et le poste ?", type: "rating", labels: R },
+    { text: "Vous sentez-vous plus à l'aise pour repérer une question qui s'approche de la sphère personnelle ou d'un critère de discrimination ?", type: "rating", labels: R },
+    { text: "Pensez-vous pouvoir mettre en pratique ce que vous avez appris dès vos prochains entretiens de recrutement ?", type: "rating", labels: R },
+    { text: "Quel est l'apport principal que vous retenez de cette formation ?", type: "text", placeholder: "Votre réponse…" },
+    { text: "Quelle question, méthode ou réflexe allez-vous tester lors de votre prochain entretien de recrutement ?", type: "text", placeholder: "Votre réponse…" }
   ];
-
-  const THELEM_DEFAULT = {
-    name: "Thelem — 26/11 (prise de parole & communication)",
-    questions: [
-      { text: "Êtes-vous plus en confiance pour vous exprimer oralement quel que soit le contexte ?", type: "rating", labels: ["Pas du tout", "Tout à fait"] },
-      { text: "Vous sentez-vous plus à l'aise pour adapter votre façon de communiquer à la personnalité et au style de chaque interlocuteur ?", type: "rating", labels: ["Pas du tout", "Tout à fait"] },
-      { text: "Êtes-vous plus en mesure d'identifier rapidement le profil de communication d'un client pour ajuster votre posture et votre discours en rendez-vous ?", type: "rating", labels: ["Pas du tout", "Tout à fait"] },
-      { text: "Vous sentez-vous mieux armé(e) pour gérer les imprévus en rendez-vous client (objection, question inattendue, changement de cap du client) ?", type: "rating", labels: ["Pas du tout", "Tout à fait"] },
-      { text: "Quel est l'apport principal que vous retenez de cette formation ?", type: "text", placeholder: "Votre réponse…" },
-      { text: "Quelle question, méthode ou réflexe allez-vous tester dans votre travail à la suite de cette formation ?", type: "text", placeholder: "Votre réponse…" }
-    ]
-  };
-
-  function loadCustomTemplates() {
-    try { return JSON.parse(localStorage.getItem('getup_templates') || '{}'); } catch(e) { return {}; }
-  }
-  function saveCustomTemplates(ct) {
-    try { localStorage.setItem('getup_templates', JSON.stringify(ct)); } catch(e) {}
-  }
-
-  let customTemplates = loadCustomTemplates();
-  // Seed Thelem on first visit
-  if (Object.keys(customTemplates).length === 0 && !localStorage.getItem('getup_templates')) {
-    customTemplates['thelem'] = THELEM_DEFAULT;
-    saveCustomTemplates(customTemplates);
-  }
-
-  function getAllTemplates() {
-    let all = { general: { name: "Général (satisfaction formation)", questions: GENERAL_QUESTIONS, locked: true } };
-    for (let k in customTemplates) {
-      all[k] = { ...customTemplates[k], locked: false };
-    }
-    return all;
-  }
-
-  function getTemplateQuestions(key) {
-    if (key === 'general') return GENERAL_QUESTIONS.slice();
-    if (customTemplates[key]) return GENERAL_QUESTIONS.concat(customTemplates[key].questions);
-    return GENERAL_QUESTIONS.slice();
-  }
-
-  function getTemplateName(key) {
-    if (key === 'general') return "Général (satisfaction formation)";
-    if (customTemplates[key]) return customTemplates[key].name;
-    return key;
-  }
-
-  let questions = getTemplateQuestions(CONFIG.template);
   let currentQ = 0;
   let answers = new Array(questions.length).fill(null);
-
-  function switchTemplate(key) {
-    questions = getTemplateQuestions(key);
-    answers = new Array(questions.length).fill(null);
-    currentQ = 0;
-    CONFIG.template = key;
-  }
-
-  /* ======= TEMPLATE SELECTOR ======= */
-  function populateTemplateSelect() {
-    const sel = document.getElementById('cfgTemplate');
-    sel.innerHTML = '';
-    const all = getAllTemplates();
-    for (let k in all) {
-      const opt = document.createElement('option');
-      opt.value = k;
-      opt.textContent = all[k].name;
-      sel.appendChild(opt);
-    }
-    sel.value = CONFIG.template;
-    updateTemplateHint();
-  }
-
-  function updateTemplateHint() {
-    const key = document.getElementById('cfgTemplate').value;
-    const qs = getTemplateQuestions(key);
-    document.getElementById('cfgTemplateHint').textContent = qs.length + ' questions';
-  }
-
-  /* ======= TEMPLATE MANAGER ======= */
-  function openTplManager() {
-    renderTplList();
-    document.getElementById('tplManagerOverlay').classList.add('open');
-  }
-  function closeTplManager() {
-    document.getElementById('tplManagerOverlay').classList.remove('open');
-    populateTemplateSelect();
-  }
-
-  function renderTplList() {
-    const container = document.getElementById('tplList');
-    container.innerHTML = '';
-    const all = getAllTemplates();
-    for (let k in all) {
-      const tpl = all[k];
-      const div = document.createElement('div');
-      div.className = 'tpl-item';
-      div.innerHTML =
-        '<div class="tpl-item-info">' +
-          '<div class="tpl-item-name">' + (tpl.locked ? '🔒 ' : '') + tpl.name + '</div>' +
-          '<div class="tpl-item-meta">' + tpl.questions.length + ' questions</div>' +
-        '</div>' +
-        (tpl.locked
-          ? '<span class="tpl-locked">Par défaut</span>'
-          : '<div class="tpl-item-actions">' +
-              '<button class="tpl-icon-btn edit" onclick="openTplEditor(\'' + k + '\')" title="Modifier">✏</button>' +
-              '<button class="tpl-icon-btn delete" onclick="deleteTpl(\'' + k + '\')" title="Supprimer">✕</button>' +
-            '</div>'
-        );
-      container.appendChild(div);
-    }
-  }
-
-  function deleteTpl(key) {
-    if (!confirm('Supprimer le modèle "' + getTemplateName(key) + '" ?')) return;
-    delete customTemplates[key];
-    saveCustomTemplates(customTemplates);
-    if (CONFIG.template === key) {
-      CONFIG.template = 'general';
-      switchTemplate('general');
-    }
-    renderTplList();
-  }
-
-  /* ======= TEMPLATE EDITOR ======= */
-  let editorQuestions = [];
-  let editingKey = null;
-
-  function openTplEditor(key) {
-    editingKey = key;
-    if (key && customTemplates[key]) {
-      document.getElementById('tplEditorTitle').textContent = 'Modifier le modèle';
-      document.getElementById('tplEditorName').value = customTemplates[key].name;
-      editorQuestions = JSON.parse(JSON.stringify(customTemplates[key].questions));
-    } else {
-      document.getElementById('tplEditorTitle').textContent = 'Nouveau modèle';
-      document.getElementById('tplEditorName').value = '';
-      editorQuestions = [
-        { text: '', type: 'rating', labels: ['Pas du tout', 'Tout à fait'] }
-      ];
-    }
-    renderEditorQuestions();
-    document.getElementById('tplEditorOverlay').classList.add('open');
-  }
-  function closeTplEditor() {
-    document.getElementById('tplEditorOverlay').classList.remove('open');
-  }
-
-  function renderEditorQuestions() {
-    const container = document.getElementById('tplEditorQuestions');
-    container.innerHTML = '';
-    editorQuestions.forEach(function(q, idx) {
-      const card = document.createElement('div');
-      card.className = 'eq-card';
-
-      let typeFields = '';
-      if (q.type === 'rating') {
-        typeFields =
-          '<div class="eq-sub-label">Labels</div>' +
-          '<div class="eq-row">' +
-            '<input type="text" placeholder="Gauche (ex: Pas du tout)" value="' + ((q.labels && q.labels[0]) || '') + '" onchange="editorQuestions[' + idx + '].labels[0]=this.value">' +
-            '<input type="text" placeholder="Droite (ex: Tout à fait)" value="' + ((q.labels && q.labels[1]) || '') + '" onchange="editorQuestions[' + idx + '].labels[1]=this.value">' +
-          '</div>';
-      } else if (q.type === 'choice') {
-        typeFields =
-          '<div class="eq-sub-label">Options (séparées par des virgules)</div>' +
-          '<input type="text" placeholder="Oui, Non" value="' + ((q.options || []).join(', ')) + '" onchange="editorQuestions[' + idx + '].options=this.value.split(\',\').map(function(s){return s.trim()}).filter(Boolean)">';
-      } else {
-        typeFields =
-          '<div class="eq-sub-label">Placeholder</div>' +
-          '<input type="text" placeholder="Votre réponse…" value="' + (q.placeholder || '') + '" onchange="editorQuestions[' + idx + '].placeholder=this.value">';
-      }
-
-      card.innerHTML =
-        '<div class="eq-header">' +
-          '<span class="eq-num">Question ' + (idx + 1) + '</span>' +
-          '<button class="eq-remove" onclick="removeEditorQuestion(' + idx + ')">✕</button>' +
-        '</div>' +
-        '<textarea placeholder="Texte de la question…" onchange="editorQuestions[' + idx + '].text=this.value">' + (q.text || '') + '</textarea>' +
-        '<select onchange="changeEditorQType(' + idx + ',this.value)">' +
-          '<option value="rating"' + (q.type === 'rating' ? ' selected' : '') + '>Notation (1 à 5)</option>' +
-          '<option value="choice"' + (q.type === 'choice' ? ' selected' : '') + '>Choix</option>' +
-          '<option value="text"' + (q.type === 'text' ? ' selected' : '') + '>Texte libre</option>' +
-        '</select>' +
-        typeFields;
-
-      container.appendChild(card);
-    });
-  }
-
-  function changeEditorQType(idx, type) {
-    editorQuestions[idx].type = type;
-    if (type === 'rating') {
-      editorQuestions[idx].labels = editorQuestions[idx].labels || ['Pas du tout', 'Tout à fait'];
-      delete editorQuestions[idx].options;
-      delete editorQuestions[idx].placeholder;
-    } else if (type === 'choice') {
-      editorQuestions[idx].options = editorQuestions[idx].options || ['Oui', 'Non'];
-      delete editorQuestions[idx].labels;
-      delete editorQuestions[idx].placeholder;
-    } else {
-      editorQuestions[idx].placeholder = editorQuestions[idx].placeholder || 'Votre réponse…';
-      delete editorQuestions[idx].labels;
-      delete editorQuestions[idx].options;
-    }
-    renderEditorQuestions();
-  }
-
-  function addEditorQuestion() {
-    editorQuestions.push({ text: '', type: 'rating', labels: ['Pas du tout', 'Tout à fait'] });
-    renderEditorQuestions();
-  }
-
-  function removeEditorQuestion(idx) {
-    if (editorQuestions.length <= 1) { alert('Il faut au moins 1 question.'); return; }
-    editorQuestions.splice(idx, 1);
-    renderEditorQuestions();
-  }
-
-  function slugify(text) {
-    return text.toLowerCase()
-      .normalize('NFD').replace(/[̀-ͯ]/g, '')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/(^-|-$)/g, '')
-      .substring(0, 40);
-  }
-
-  function saveTplFromEditor() {
-    const name = document.getElementById('tplEditorName').value.trim();
-    if (!name) { alert('Donnez un nom au modèle.'); return; }
-
-    // Validate questions
-    var valid = true;
-    editorQuestions.forEach(function(q) {
-      if (!q.text.trim()) valid = false;
-      if (q.type === 'choice' && (!q.options || q.options.length < 2)) valid = false;
-    });
-    if (!valid) { alert('Vérifiez que chaque question a un texte, et que les choix ont au moins 2 options.'); return; }
-
-    let key = editingKey;
-    if (!key) {
-      key = slugify(name);
-      if (key === 'general' || customTemplates[key]) {
-        key = key + '-' + Date.now().toString(36).slice(-4);
-      }
-    }
-
-    customTemplates[key] = { name: name, questions: JSON.parse(JSON.stringify(editorQuestions)) };
-    saveCustomTemplates(customTemplates);
-
-    closeTplEditor();
-    renderTplList();
-    CONFIG.template = key;
-  }
 
   /* ======= GAUGE ======= */
   function updateGauge() {
@@ -1156,16 +734,8 @@
       f: CONFIG.formation,
       t: CONFIG.formateur,
       n: CONFIG.participants,
-      d: CONFIG.date,
-      tpl: CONFIG.template
+      d: CONFIG.date
     });
-
-    // For custom templates, encode ONLY custom questions in URL (General are always added client-side)
-    if (CONFIG.template !== 'general' && customTemplates[CONFIG.template]) {
-      try {
-        params.set('tplData', btoa(unescape(encodeURIComponent(JSON.stringify(customTemplates[CONFIG.template].questions)))));
-      } catch(e) {}
-    }
 
     const participantUrl = baseUrl + '?' + params.toString();
 
@@ -1184,7 +754,6 @@
 
   /* ======= CONFIG ======= */
   function openConfig() {
-    populateTemplateSelect();
     document.getElementById('configOverlay').classList.add('open');
     updateConnectionStatus();
   }
@@ -1192,7 +761,6 @@
   function closeOverlayOutside(e, id) {
     if (e.target === document.getElementById(id)) {
       document.getElementById(id).classList.remove('open');
-      if (id === 'tplManagerOverlay') populateTemplateSelect();
     }
   }
 
@@ -1208,16 +776,12 @@
     }
   }
   document.getElementById('cfgScriptUrl').addEventListener('input', updateConnectionStatus);
-  document.getElementById('cfgTemplate').addEventListener('change', updateTemplateHint);
 
   function applyConfig() {
     CONFIG.formation = document.getElementById('cfgFormation').value || CONFIG.formation;
     CONFIG.formateur = document.getElementById('cfgFormateur').value;
     CONFIG.participants = parseInt(document.getElementById('cfgParticipants').value) || 15;
     CONFIG.scriptUrl = document.getElementById('cfgScriptUrl').value.trim();
-
-    const tpl = document.getElementById('cfgTemplate').value;
-    switchTemplate(tpl);
 
     const dateVal = document.getElementById('cfgDate').value;
     if (dateVal) {
@@ -1278,7 +842,7 @@
     if (q.type === 'rating') {
       const scale = document.createElement('div');
       scale.className = 'rating-scale';
-      for (let i = 1; i <= 5; i++) {
+      for (let i = 1; i <= 4; i++) {
         const btn = document.createElement('button');
         btn.className = 'rating-btn' + (answers[currentQ] === i ? ' selected' : '');
         btn.textContent = i;
@@ -1292,18 +856,7 @@
         labels.innerHTML = '<span>' + q.labels[0] + '</span><span>' + q.labels[1] + '</span>';
         body.appendChild(labels);
       }
-    } else if (q.type === 'choice') {
-      const wrap = document.createElement('div');
-      wrap.className = 'choices';
-      (q.options || []).forEach(function(opt, i) {
-        const btn = document.createElement('button');
-        btn.className = 'choice-btn' + (answers[currentQ] === i ? ' selected' : '');
-        btn.textContent = opt;
-        btn.onclick = function() { selectChoice(i); };
-        wrap.appendChild(btn);
-      });
-      body.appendChild(wrap);
-    } else if (q.type === 'text') {
+    } else {
       const ta = document.createElement('textarea');
       ta.className = 'open-textarea';
       ta.placeholder = q.placeholder || 'Votre réponse…';
@@ -1318,14 +871,6 @@
     answers[currentQ] = val;
     document.querySelectorAll('.rating-btn').forEach(function(btn, i) {
       btn.classList.toggle('selected', i + 1 === val);
-    });
-    updateNextBtn();
-  }
-
-  function selectChoice(idx) {
-    answers[currentQ] = idx;
-    document.querySelectorAll('.choice-btn').forEach(function(btn, i) {
-      btn.classList.toggle('selected', i === idx);
     });
     updateNextBtn();
   }
@@ -1362,16 +907,12 @@
       date: CONFIG.date || urlParams.get('d') || '',
       formateur: CONFIG.formateur,
       participants: CONFIG.participants,
-      template: CONFIG.template,
-      templateName: getTemplateName(CONFIG.template),
+      templateName: '',
       questionLabels: questions.map(function(q) {
         return q.text.substring(0, 60);
       }),
       answers: answers.map(function(a, i) {
-        const q = questions[i];
-        if (q.type === 'choice') return (q.options && q.options[a]) || '';
-        if (q.type === 'text') return a || '';
-        return a;
+        return questions[i].type === 'text' ? (a || '') : a;
       })
     };
 
@@ -1407,21 +948,6 @@
     CONFIG.date = today.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   }
 
-  // Participant: load custom template from URL data if present
-  // tplData contains ONLY custom questions; General questions are always prepended
-  if (IS_PARTICIPANT && urlParams.get('tplData')) {
-    try {
-      var customQs = JSON.parse(decodeURIComponent(escape(atob(urlParams.get('tplData')))));
-      questions = GENERAL_QUESTIONS.concat(customQs);
-      answers = new Array(questions.length).fill(null);
-    } catch(e) {
-      questions = GENERAL_QUESTIONS;
-      answers = new Array(questions.length).fill(null);
-    }
-  } else if (CONFIG.template !== 'general') {
-    switchTemplate(CONFIG.template);
-  }
-
   if (IS_PARTICIPANT) {
     document.getElementById('dispFormationP').textContent = CONFIG.formation;
     document.getElementById('dispDateP').textContent = CONFIG.date;
@@ -1431,7 +957,6 @@
     document.getElementById('dispFormation').textContent = CONFIG.formation;
     document.getElementById('dispDate').textContent = CONFIG.date;
     document.getElementById('adminBadge').classList.add('visible');
-    populateTemplateSelect();
     showScreen('screenAdminWelcome');
   }
 </script>
