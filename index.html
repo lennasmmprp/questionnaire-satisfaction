@@ -564,7 +564,8 @@
 
     <div class="config-field">
       <label>Nom de la formation</label>
-      <input type="text" id="cfgFormation" value="Formation Lacroix Savac" placeholder="Ex : Communication en équipe">
+      <input type="text" id="cfgFormation" value="" placeholder="Ex : IDEUZO — Recruter par l'impro">
+      <div class="config-hint">💡 Si le nom contient « IDEUZO », les réponses iront dans l'onglet IDEUZO du Sheet. Sinon → onglet THELEM.</div>
     </div>
     <div class="config-field">
       <label>Date de la formation</label>
@@ -605,7 +606,7 @@
       Votre avis<br>nous <span class="highlight">intéresse.</span>
     </div>
     <div class="welcome-sub">Configurez la session puis lancez le QR code pour vos participants.</div>
-    <div class="formation-name" id="dispFormation">Formation Lacroix Savac</div>
+    <div class="formation-name" id="dispFormation"></div>
     <div class="formation-date" id="dispDate"></div>
 
     <div class="btn-row">
@@ -686,7 +687,7 @@
   const IS_PARTICIPANT = urlParams.has('p');
 
   let CONFIG = {
-    formation: urlParams.get('f') || 'Formation Lacroix Savac',
+    formation: urlParams.get('f') || '',
     date: '',
     formateur: urlParams.get('t') || '',
     participants: parseInt(urlParams.get('n')) || 15,
@@ -835,6 +836,11 @@
 
   function launchSession() {
     applyConfig();
+    if (!CONFIG.formation.trim()) {
+      alert('Veuillez renseigner le nom de la formation dans la configuration.');
+      openConfig();
+      return;
+    }
     generateQR();
     updateGauge();
     fetchCount();
@@ -957,7 +963,6 @@
       date: CONFIG.date || urlParams.get('d') || '',
       formateur: CONFIG.formateur,
       participants: CONFIG.participants,
-      templateName: '',
       questionLabels: questions.map(function(q) {
         return q.text.substring(0, 60);
       }),
