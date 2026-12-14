@@ -539,7 +539,7 @@
 
     <div class="config-field">
       <label>Nom de la formation</label>
-      <input type="text" id="cfgFormation" value="Prise de parole en public" placeholder="Ex : Communication en équipe">
+      <input type="text" id="cfgFormation" value="Formation Lacroix Savac" placeholder="Ex : Communication en équipe">
     </div>
     <div class="config-field">
       <label>Date de la formation</label>
@@ -580,7 +580,7 @@
       Votre avis<br>nous <span class="highlight">intéresse.</span>
     </div>
     <div class="welcome-sub">Configurez la session puis lancez le QR code pour vos participants.</div>
-    <div class="formation-name" id="dispFormation">Prise de parole en public</div>
+    <div class="formation-name" id="dispFormation">Formation Lacroix Savac</div>
     <div class="formation-date" id="dispDate"></div>
 
     <div class="btn-row">
@@ -661,7 +661,7 @@
   const IS_PARTICIPANT = urlParams.has('p');
 
   let CONFIG = {
-    formation: urlParams.get('f') || 'Prise de parole en public',
+    formation: urlParams.get('f') || 'Formation Lacroix Savac',
     date: '',
     formateur: urlParams.get('t') || '',
     participants: parseInt(urlParams.get('n')) || 15,
