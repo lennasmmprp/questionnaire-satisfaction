@@ -215,7 +215,7 @@
     .welcome-sub { font-size: 16px; margin-bottom: 12px; }
     .formation-name { font-size: 18px; }
     .question-text { font-size: 22px; margin-bottom: 20px; }
-    .rating-btn { width: 56px; height: 56px; font-size: 20px; }
+    .rating-btn { width: 48px; height: 48px; font-size: 18px; }
     .btn { padding: 18px 24px; font-size: 16px; }
     .btn-row { padding-top: 16px; padding-bottom: env(safe-area-inset-bottom, 8px); }
     .progress-bar-wrap { margin-bottom: 20px; }
@@ -878,7 +878,7 @@
     if (q.type === 'rating') {
       const scale = document.createElement('div');
       scale.className = 'rating-scale';
-      for (let i = 1; i <= 4; i++) {
+      for (let i = 1; i <= 5; i++) {
         const btn = document.createElement('button');
         btn.className = 'rating-btn' + (answers[currentQ] === i ? ' selected' : '');
         btn.textContent = i;
